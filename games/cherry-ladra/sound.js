@@ -3,9 +3,10 @@ const Snd = {
   ctx: null, out: null, loops: {},
   init(){
     // iOS also has an 'interrupted' state (a call, Siri, the app sent to the back)
-    if (this.ctx){ if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); return; }
+    Lib.audioSession();
+    if (this.ctx){ this.wake(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const c = this.ctx = new AC(); if (c.state !== 'running') c.resume().catch(() => {});
+    const c = this.ctx = new AC(); this.wake();
     // cabinet speaker: low-passed, slightly band-limited, compressed
     this.out = c.createGain(); this.out.gain.value = .5;
     const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; lp.Q.value = .7;
@@ -17,6 +18,12 @@ const Snd = {
     // recorded effects play unfiltered, straight to the output
     this.recOut = c.createGain(); this.recOut.gain.value = .9; this.recOut.connect(c.destination);
     this.preload(c);   // retry with the live context in case the page-load decode failed
+  },
+  // iOS sometimes never wakes a context that was interrupted: if it is still asleep shortly after a tap, drop it, and the next tap makes a new one
+  wake(){
+    const c = this.ctx; if (c.state === 'running') return;
+    c.resume().catch(() => {});
+    setTimeout(() => { if (this.ctx === c && c.state !== 'running' && !document.hidden){ this.ctx = null; this.playing = {}; c.close().catch(() => {}); } }, 700);
   },
   // decode the recordings at page load (an OfflineAudioContext needs no user gesture, and its buffers play in any context)
   rec: {},

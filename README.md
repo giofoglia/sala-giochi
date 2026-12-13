@@ -27,5 +27,6 @@ If any listed file is missing, the update is refused and the phones keep the ver
     Lib.store(id).get/set         saved data (included in the backup)
     Lib.setRecord(id, text)       the line under the game's tile
     Lib.settings.sound            respect it; 'lib-setting' fires on window when it changes
+    Lib.audioSession()            call it in a tap before making sounds (the iPhone's silent switch)
     Lib.vibrate()                 call it while handling a tap
     Lib.offline()                 at the end of the game's script

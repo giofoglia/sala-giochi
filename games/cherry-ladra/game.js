@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const ID = 'cherry-ladra', store = Lib.store(ID);
 const H = 70;
 const BETS = [0.2,0.5,1,2,5,10,25,50,100,200,400,500,1000];      // the casino's stakes (CHF)
-const REFILL = 100;                                              // what you start with, and what the house lends when you are broke
+const REFILL = 100;                                              // what you start with, and what one tap on +100 adds
 const S = {
   credits: store.get('credits', REFILL), betIdx: Math.max(0, Math.min(BETS.length - 1, store.get('bet', 2))),
   state: 'idle', pending: 0, auto: false, hurry: false, waiter: null, skip: false
@@ -183,7 +183,7 @@ function refresh(){
   const st = S.state, win = st === 'win', idle = st === 'idle', lend = idle && broke();
   showCredits(); $('betv').textContent = fmt(bet()); $('ledBet').textContent = fmt(bet());
   $('betminus').disabled = !idle || S.betIdx === 0; $('betplus').disabled = !idle || S.betIdx === BETS.length - 1;
-  $('maxbet').disabled = !idle || lend;
+  $('maxbet').disabled = !idle || lend; $('addb').disabled = !(idle || win);
   $('betrow').hidden = win; $('winrow').hidden = !win;
   $('gMyst').disabled = !canGamble(5); $('g2x').disabled = !canGamble(2); $('splitb').disabled = !(win && S.pending >= .02);
   $('startb').className = win || st === 'collecting' ? 'collect' : lend ? 'lend' : idle || st === 'await' ? 'go' : '';
@@ -222,7 +222,7 @@ async function spinRound(){
 }
 function endRound(){
   S.state = 'idle'; S.pending = 0; save(); saveStats();
-  if (broke()){ S.auto = false; syncAuto(); msg('TASCHE VUOTE'); led('', 'Hai le tasche vuote * La casa ti presta altri ' + REFILL + ' *'); }
+  if (broke()){ S.auto = false; syncAuto(); msg('TASCHE VUOTE'); led('', 'Hai le tasche vuote * Aggiungi altri ' + REFILL + ' *'); }
   else { msg('FATE LA VOSTRA PUNTATA'); led('', 'Ballati tutta la fresca *'); }
   refresh();
   if (S.auto) setTimeout(() => { if (S.auto && S.state === 'idle') spinRound(); }, 450);
@@ -469,8 +469,10 @@ async function gambleSplit(){
   msg('VINCITA: ' + fmt(S.pending), 'win'); refresh(); startPreview();
 }
 function refill(){
+  if (S.state !== 'idle' && S.state !== 'win') return;          // (while a win is being counted in, the meter is moving)
   Snd.coin(); S.credits = cents(S.credits + REFILL); stats.refills++; save(); saveStats();
-  msg(`PRESTITO DI ${REFILL}`); led('', 'Credito aggiunto * Ballati tutta la fresca *'); refresh();
+  if (S.state === 'idle'){ msg(`+${REFILL} CREDITI`); led('', 'Credito aggiunto * Ballati tutta la fresca *'); }
+  refresh();
 }
 
 /* ---------- controls ---------- */
@@ -488,6 +490,7 @@ function setBet(i){ if (S.state !== 'idle') return; Snd.init(); Lib.vibrate(); S
 function syncAuto(){ $('autob').setAttribute('aria-pressed', S.auto); }
 const tap = fn => () => { Snd.init(); Snd.btn(); Lib.vibrate(); fn(); };
 $('startb').onclick = onStart;
+$('addb').onclick = () => { Snd.init(); Lib.vibrate(); refill(); };
 $('betminus').onclick = () => setBet(S.betIdx - 1); $('betplus').onclick = () => setBet(S.betIdx + 1);
 $('maxbet').onclick = () => { let i = BETS.length - 1; while (i > 0 && BETS[i] > S.credits + 1e-9) i--; setBet(i); };
 $('g2x').onclick = tap(() => gamble('2x')); $('gMyst').onclick = tap(() => gamble('mystery')); $('splitb').onclick = tap(gambleSplit);
@@ -504,13 +507,13 @@ const RULES = [
   ['Linea vincente', () => '<p>Una sola linea, la riga centrale. Una ciliegia da sola paga solo sul rullo di sinistra o di destra.</p>'],
   ['Hold e Step', () => '<p>Con due simboli uguali sulla linea, AVVIO gioca Hold o Step.</p><p><b>Hold</b>: i due rulli uguali restano fermi e il terzo gira di nuovo.</p><p><b>Step</b>: ogni AVVIO sposta il terzo rullo di una posizione, finché i tre simboli sono uguali.</p><p><b>Cherry Step</b>: se durante Step una ciliegia finisce sulla linea, gli altri due rulli avanzano finché le ciliegie sono tre. Non vale con BAR e campane.</p><p><b>Due stelle sulla linea</b> restano ferme mentre il terzo rullo cerca la terza.</p>'],
   ['Star Feature', () => '<p>Tre stelle ovunque sui rulli. AVVIO ferma le luci su uno dei cinque bonus.</p><p><b>2x e 4x Shuffle</b>: 2 o 4 giri, ognuno con un tris garantito.</p><p><b>10x</b>: 10 volte la puntata.</p><p><b>Fruit Stop</b>: una luce corre sui nove simboli. AVVIO la ferma e quel simbolo diventa un tris.</p><p><b>Cherry Collect</b>: 7, 10 o 15 passi dei rulli, e ogni ciliegia sulla linea viene raccolta. 1 paga 5x, 2 o 3 pagano 10x, 4 pagano 100x, 5 pagano 2000x.</p>'],
-  ['Rischio', () => '<p>Dopo una vincita premi INCASSA, oppure rischiala.</p><p><b>2x</b>: doppio o niente. <b>Mistero</b>: 5x, 3x, 2x o niente. <b>Metà</b>: metà va nel credito e continui con il resto.</p><p>I crediti sono finti: quando finiscono, la casa te ne presta altri ' + REFILL + '.</p>'],
-  ['I tuoi numeri', () => `<dl>${[['Vincita più alta', fmt(stats.best)],['Moltiplicatore più alto', stats.bestMult + 'x'],['Credito più alto', fmt(stats.peak)],['Giri', stats.spins.toLocaleString('en-US')],['Star Feature', stats.stars],['Prestiti della casa', stats.refills]].map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`]
+  ['Rischio', () => '<p>Dopo una vincita premi INCASSA, oppure rischiala.</p><p><b>2x</b>: doppio o niente. <b>Mistero</b>: 5x, 3x, 2x o niente. <b>Metà</b>: metà va nel credito e continui con il resto.</p><p>I crediti sono finti: tocca +' + REFILL + ' per aggiungerne quando vuoi.</p>'],
+  ['I tuoi numeri', () => `<dl>${[['Vincita più alta', fmt(stats.best)],['Moltiplicatore più alto', stats.bestMult + 'x'],['Credito più alto', fmt(stats.peak)],['Giri', stats.spins.toLocaleString('en-US')],['Star Feature', stats.stars],['Ricariche', stats.refills]].map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`]
 ];
 function openInfo(){ if (S.auto){ S.auto = false; syncAuto(); } $('infobody').innerHTML = RULES.map(([t, body]) => `<section><h2>${t}</h2>${body()}</section>`).join(''); $('info').showModal(); $('infobody').scrollTop = 0; }
 $('iclose').onclick = () => { Lib.vibrate(); $('info').close(); };
 Lib.topBar({help: () => { Lib.vibrate(); openInfo(); }});
-addEventListener('lib-setting', e => { if (e.detail.name !== 'sound') return; if (e.detail.value) Snd.init(); else { Snd.stopAll(); Snd.stopAllRec(); } });
+addEventListener('lib-setting', e => { if (e.detail.name !== 'sound') return; if (e.detail.value){ Snd.init(); Snd.coin(); } else { Lib.audioSession(); Snd.stopAll(); Snd.stopAllRec(); } });
 
 // sent to the back: no sound, and no automatic spins nobody is watching
 document.addEventListener('visibilitychange', () => {

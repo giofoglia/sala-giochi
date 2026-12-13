@@ -37,6 +37,25 @@ const Lib = (() => {
     label.appendChild(box); document.head.appendChild(label); label.click(); label.remove();
   }
 
+  /* ---------- sound on the iPhone ----------
+     Web sounds are muted by the silent switch unless the page says it is playing media. Call this while handling a tap,
+     before making any sound: with sounds on they are heard whatever the switch says; off, other apps' music is left alone. */
+  let hush = null;
+  function audioSession(){
+    if (navigator.audioSession){ try { navigator.audioSession.type = settings.sound ? 'playback' : 'ambient'; } catch (e) {} return; }
+    if (!appleTouch) return;
+    // before iOS 16.4: a silent clip on a loop has the same effect
+    if (!hush){
+      const n = 4000, v = new DataView(new ArrayBuffer(44 + n)), w = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+      w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+      for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+      hush = new Audio(URL.createObjectURL(new Blob([v], {type: 'audio/wav'}))); hush.loop = true;
+      document.addEventListener('visibilitychange', () => { if (document.hidden) hush.pause(); });
+    }
+    if (settings.sound){ if (hush.paused) hush.play().catch(() => {}); } else hush.pause();
+  }
+
   /* ---------- backup ---------- */
   const BACKUP_KIND = 'sala-giochi-backup';
   const exportData = () => JSON.stringify({
@@ -110,5 +129,5 @@ const Lib = (() => {
   document.addEventListener('gesturestart', e => e.preventDefault());
   const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
-  return {ROOT, store, settings, setSetting, setRecord, getRecord, vibrate, exportData, parseBackup, restoreData, resetData, topBar, offline, version, installed, appleTouch};
+  return {ROOT, store, settings, setSetting, setRecord, getRecord, vibrate, audioSession, exportData, parseBackup, restoreData, resetData, topBar, offline, version, installed, appleTouch};
 })();
