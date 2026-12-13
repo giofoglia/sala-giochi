@@ -1,6 +1,6 @@
 /* Service worker: keeps every file of the library on the phone, so it all works with no network.
    RAISE THIS NUMBER EVERY TIME YOU PUBLISH A CHANGE: it is what makes the phones download the new version. */
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 
 importScripts('games.js');
 const PREFIX = 'sala-giochi-';          // other sites on the same github.io address have caches of their own: never touch those

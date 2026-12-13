@@ -3,4 +3,5 @@
    2) add its line here, 3) raise VERSION in sw.js. */
 self.GAMES = [
   { id: 'cherry-ladra', name: 'Cherry Ladra 2000' },
+  { id: 'scacchi', name: 'Scacchi' },
 ];

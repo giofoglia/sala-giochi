@@ -30,3 +30,10 @@ If any listed file is missing, the update is refused and the phones keep the ver
     Lib.audioSession()            call it in a tap before making sounds (the iPhone's silent switch)
     Lib.vibrate()                 call it while handling a tap
     Lib.offline()                 at the end of the game's script
+
+## Chess (games/scacchi)
+
+`chess.js` has the rules, `brain.js` the computer player, `opponents.js` the characters, their openings and what they say, `worker.js` runs the thinking off the page. No outside code.
+To change how strong a character is, edit its `brain` line in `opponents.js` (what the numbers mean is in `brain.js`, at `choose()`). The strengths shown are estimates from several hundred games between them and against Stockfish at fixed levels.
+
+The pieces in `games/scacchi/pieces/` were drawn by Colin M.L. Burnett (CC BY-SA 3.0).

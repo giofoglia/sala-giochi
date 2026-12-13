@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06120b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sala Giochi">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>Scacchi</title>
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<main id="hall">
+  <h1>Scacchi</h1>
+  <p id="tally"></p>
+  <ul id="foes"></ul>
+</main>
+
+<main id="table" hidden>
+  <div id="foe"><img id="foeImg" alt=""><div><p><b id="foeName"></b><span class="tray" id="foeTray"></span></p><p id="foeSays" role="status"></p></div></div>
+  <div id="board" aria-label="Scacchiera"><div id="marks"></div><div id="men"></div><div id="promo" hidden></div></div>
+  <div id="me"><b id="turn" role="status"></b><span class="tray" id="myTray"></span></div>
+  <div id="log"><button type="button" id="back" aria-label="Mossa indietro"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><ol id="list"></ol><button type="button" id="fwd" aria-label="Mossa avanti"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  <div id="acts">
+    <button type="button" id="aHall"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.2"/><circle cx="16.500" cy="10" r="2.600"/><path d="M2.500 19c.6-3.600 2.700-5.200 5.500-5.200s4.900 1.600 5.500 5.200M15 14.600c3.300-.6 5.700 1 6.300 4.400"/></svg>Avversari</button>
+    <button type="button" id="aUndo"><svg viewBox="0 0 24 24"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Annulla</button>
+    <button type="button" id="aHint"><svg viewBox="0 0 24 24"><path d="M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.6.800.6 1.300h5.800c0-.5.200-1 .6-1.300A6 6 0 0 0 12 3.500Z"/></svg>Aiuto</button>
+    <button type="button" id="aQuit"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4.500h11l-2.500 4 2.500 4H6"/></svg>Abbandona</button>
+    <button type="button" id="aAgain" hidden>Rivincita</button>
+  </div>
+</main>
+
+<dialog id="meet"><button type="button" class="x" id="mX" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img id="mImg" alt=""><h2 id="mName"></h2><p id="mAbout"></p><p id="mStats"></p>
+  <div class="pick" role="radiogroup" aria-label="Con che colore giochi"><label><input type="radio" name="col" value="w"><span>Bianco</span></label><label><input type="radio" name="col" value="r"><span>A caso</span></label><label><input type="radio" name="col" value="b"><span>Nero</span></label></div>
+  <button type="button" id="mGo">Gioca</button></dialog>
+<dialog id="ask"><p id="askText"></p><div class="btns"><button type="button" id="askNo">Continua</button><button type="button" id="askYes">Abbandona</button></div></dialog>
+<dialog id="help"><h2>Come si gioca</h2>
+  <p>Tocca un pezzo e poi la casella dove mandarlo, oppure trascinalo.</p>
+  <p>Puoi avere una partita aperta con ogni avversario: restano tutte salvate.</p>
+  <p><b>La coccarda</b> si vince battendo un avversario senza usare Annulla né Aiuto.</p>
+  <p>La forza è una stima: serve soprattutto a confrontare gli avversari fra loro.</p>
+  <p class="fine">Pezzi disegnati da Colin M.L. Burnett, licenza CC BY-SA 3.0.</p>
+  <button type="button" id="helpOk">Ho capito</button></dialog>
+
+<script src="../../shared/lib.js"></script>
+<script src="chess.js"></script>
+<script src="opponents.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
