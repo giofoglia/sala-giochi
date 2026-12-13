@@ -32,6 +32,7 @@ const Snd = (() => {
     promote: [.95, (b, r) => { wood(b, r, 0, {f: 540, gain: .8}); [784, 987.8, 1318.5].forEach((f, i) => bar(b, r, .05 + i * .07, f, .2, .34)); }],
     wrong: [.3, (b, r) => { wood(b, r, 0, {f: 210, bright: .08, body: .9, gain: .75, len: .9, seed: 37}); wood(b, r, .09, {f: 185, bright: .08, body: .9, gain: .75, len: .9, seed: 41}); }],
     start: [1, (b, r) => { wood(b, r, 0, {f: 500, bright: .4, body: .6, gain: .7, seed: 43}); bar(b, r, .03, 523.25, .26, .4); bar(b, r, .14, 784, .26, .45); }],
+    solved: [.8, (b, r) => { bar(b, r, 0, 784, .2, .3); bar(b, r, .085, 1046.5, .22, .42); }],
     win: [1.7, (b, r) => tune(b, r, [523.25, 659.25, 784, 1046.5], .095, .75)],
     lose: [1.5, (b, r) => tune(b, r, [523.25, 415.3, 349.23], .14, .7)],
     draw: [1.3, (b, r) => tune(b, r, [523.25, 587.33, 523.25], .14, .6)]

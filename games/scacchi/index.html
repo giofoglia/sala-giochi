@@ -20,21 +20,39 @@
 <body class="game">
 <main id="hall">
   <h1>Scacchi</h1>
-  <p id="tally"></p>
-  <ul id="foes"></ul>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tFoes" aria-selected="true">Avversari</button><button type="button" role="tab" id="tQuiz" aria-selected="false">Problemi<span id="due" hidden></span></button></div>
+  <section id="foesPane"><p id="tally"></p><ul id="foes"></ul></section>
+  <section id="quizPane" hidden>
+    <button type="button" id="train"><span id="mini"></span><span class="txt"><b>Allenamento</b><em id="points"></em><small id="row"></small></span></button>
+    <button type="button" id="again"><b>Ripasso</b><small id="againText"></small></button>
+    <ul id="themes"></ul>
+  </section>
 </main>
 
 <main id="table" hidden>
-  <div id="foe"><img id="foeImg" alt=""><div><p><b id="foeName"></b><span class="tray" id="foeTray"></span></p><p id="foeSays" role="status"></p></div></div>
-  <div id="board" aria-label="Scacchiera"><div id="marks"></div><div id="men"></div><div id="promo" hidden></div></div>
-  <div id="me"><b id="turn" role="status"></b><span class="tray" id="myTray"></span></div>
-  <div id="log"><button type="button" id="back" aria-label="Mossa indietro"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><ol id="list"></ol><button type="button" id="fwd" aria-label="Mossa avanti"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
-  <div id="acts">
+  <div class="who" id="foe"><img id="foeImg" alt=""><div><p><b id="foeName"></b><span class="tray" id="foeTray"></span></p><p id="foeSays" role="status"></p></div></div>
+  <div class="board" id="board" aria-label="Scacchiera"></div>
+  <div class="line" id="me"><b id="turn" role="status"></b><span class="tray" id="myTray"></span></div>
+  <div class="log" id="log"><button type="button" id="back" aria-label="Mossa indietro"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><ol id="list"></ol><button type="button" id="fwd" aria-label="Mossa avanti"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  <div class="acts" id="acts">
     <button type="button" id="aHall"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.2"/><circle cx="16.500" cy="10" r="2.600"/><path d="M2.500 19c.6-3.600 2.700-5.200 5.500-5.200s4.900 1.600 5.500 5.200M15 14.600c3.300-.6 5.700 1 6.300 4.400"/></svg>Avversari</button>
     <button type="button" id="aUndo"><svg viewBox="0 0 24 24"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Annulla</button>
     <button type="button" id="aHint"><svg viewBox="0 0 24 24"><path d="M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.6.800.6 1.300h5.800c0-.5.200-1 .6-1.300A6 6 0 0 0 12 3.500Z"/></svg>Aiuto</button>
     <button type="button" id="aQuit"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4.500h11l-2.500 4 2.500 4H6"/></svg>Abbandona</button>
-    <button type="button" id="aAgain" hidden>Rivincita</button>
+    <button type="button" id="aAgain" class="gold" hidden>Rivincita</button>
+  </div>
+</main>
+
+<main id="quiz" hidden>
+  <div class="who"><img id="qImg" alt=""><div><p><b id="qName"></b><span id="qTag"></span></p><p id="qSays" role="status"></p></div></div>
+  <div class="board" id="qBoard" aria-label="Scacchiera"></div>
+  <div class="line"><b id="qTurn" role="status"></b><span id="qRate"></span></div>
+  <div class="log"><button type="button" id="qBack" aria-label="Mossa indietro"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><ol id="qList"></ol><button type="button" id="qFwd" aria-label="Mossa avanti"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  <div class="acts">
+    <button type="button" id="qLeave"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Elenco</button>
+    <button type="button" id="qHint"><svg viewBox="0 0 24 24"><path d="M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.6.800.6 1.300h5.800c0-.5.200-1 .6-1.300A6 6 0 0 0 12 3.500Z"/></svg>Aiuto</button>
+    <button type="button" id="qShow"><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/></svg>Soluzione</button>
+    <button type="button" id="qNext" class="gold" hidden>Prossimo</button>
   </div>
 </main>
 
@@ -47,13 +65,19 @@
   <p>Puoi avere una partita aperta con ogni avversario: restano tutte salvate.</p>
   <p><b>La coccarda</b> si vince battendo un avversario senza usare Annulla né Aiuto.</p>
   <p>La forza è una stima: serve soprattutto a confrontare gli avversari fra loro.</p>
-  <p class="fine">Pezzi disegnati da Colin M.L. Burnett, licenza CC BY-SA 3.0.</p>
+  <h3>Problemi</h3>
+  <p>C’è una sola mossa giusta. Il primo errore conta, poi puoi riprovare.</p>
+  <p><b>Allenamento</b> sceglie problemi adatti al tuo punteggio, che sale e scende. Con l’aiuto non sale.</p>
+  <p><b>Ripasso</b> ti ripropone quelli sbagliati o risolti con l’aiuto: dopo 1 giorno, poi 3, poi 7.</p>
+  <p class="fine">Pezzi disegnati da Colin M.L. Burnett, licenza CC BY-SA 3.0. Problemi dalla raccolta libera di lichess.org.</p>
   <button type="button" id="helpOk">Ho capito</button></dialog>
 
 <script src="../../shared/lib.js"></script>
 <script src="chess.js"></script>
 <script src="opponents.js"></script>
 <script src="sound.js"></script>
+<script src="board.js"></script>
 <script src="game.js"></script>
+<script src="puzzles.js"></script>
 </body>
 </html>

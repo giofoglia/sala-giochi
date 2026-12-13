@@ -1,4 +1,5 @@
 [
+ "board.js",
  "brain.js",
  "chess.js",
  "faces/anselmo.webp",
@@ -25,6 +26,8 @@
  "pieces/wP.svg",
  "pieces/wQ.svg",
  "pieces/wR.svg",
+ "puzzles.js",
+ "puzzles.txt",
  "sound.js",
  "style.css",
  "worker.js"

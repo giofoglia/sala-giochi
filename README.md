@@ -36,4 +36,10 @@ If any listed file is missing, the update is refused and the phones keep the ver
 `chess.js` has the rules, `brain.js` the computer player, `opponents.js` the characters, their openings and what they say, `worker.js` runs the thinking off the page. No outside code.
 To change how strong a character is, edit its `brain` line in `opponents.js` (what the numbers mean is in `brain.js`, at `choose()`). The strengths shown are estimates from several hundred games between them and against Stockfish at fixed levels.
 
+`board.js` draws the board and handles taps and drags, for the games and for the puzzles.
+
+### Puzzles
+
+`puzzles.txt` holds 2,000 puzzles rated 600 to 1600, 200 in every step of 100, chosen from the open collection at https://database.lichess.org (CC0). One line each: id, rating, themes, position, moves. `puzzles.js` runs them and explains the theme letters. Every solution was checked with Stockfish before it went in.
+
 The pieces in `games/scacchi/pieces/` were drawn by Colin M.L. Burnett (CC BY-SA 3.0).
