@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06120b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sala Giochi">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>Impostazioni · Sala Giochi</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/home.css">
+</head>
+<body class="shelf">
+<div class="wrap">
+  <nav class="head"><a href="index.html" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Giochi</a></nav>
+  <main>
+    <h1 class="page-title">Impostazioni</h1>
+    <div class="rows" style="margin-top:18px">
+      <label class="row">Suoni<input class="switch" type="checkbox" id="sound"></label>
+      <label class="row">Vibrazione<input class="switch" type="checkbox" id="vibration"></label>
+    </div>
+    <p class="hint" id="vibhint" hidden>Su iPhone la vibrazione richiede iOS 18 o successivo e può mancare in alcune versioni.</p>
+    <h2>Copia di sicurezza</h2>
+    <div class="rows">
+      <button class="row" type="button" id="export">Esporta i dati</button>
+      <button class="row" type="button" id="import">Ripristina da un file</button>
+    </div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <p class="hint">Crediti, record e impostazioni stanno solo su questo telefono. Se elimini l’app dalla schermata Home, si perdono.</p>
+    <h2>Dati</h2>
+    <div class="rows"><button class="row danger" type="button" id="reset">Azzera tutti i giochi</button></div>
+  </main>
+  <p class="status" id="status" role="status"></p>
+</div>
+<dialog id="ask"><p id="asktext"></p><div class="btns"><button type="button" id="no">Annulla</button><button type="button" id="yes" class="yes"></button></div></dialog>
+<div class="turn">Gira il telefono in verticale.</div>
+<script src="shared/lib.js"></script>
+<script src="shared/settings.js"></script>
+</body>
+</html>

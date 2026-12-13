@@ -1,0 +1,44 @@
+/* Shared by every page: colours, fonts, the safe areas of the iPhone, the top bar of a game. */
+@import url('fonts/fonts.css');
+:root{
+  color-scheme:dark;
+  --floor:#06120b; --floor-up:#13442a;            /* the casino floor: bottle green under a ceiling light */
+  --glass:#0b0c0c; --pin-a:#2a2b2d; --pin-b:#1f2022;  /* black glass, pinstriped like the machine's */
+  --gold:#ffd92e; --brass:#b8902a; --cherry:#e01b10; --start:#42d66b; --cream:#f4f1e6; --dim:#a9b5a8;
+  --f-display:'Fraunces',Georgia,serif; --f-ui:'Roboto',-apple-system,'Helvetica Neue',sans-serif;
+  --f-plate:'Roboto Condensed','Arial Narrow',sans-serif; --f-led:'VT323','Courier New',monospace;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:var(--floor);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100%;background:radial-gradient(120% 46% at 50% 0,var(--floor-up),transparent) no-repeat var(--floor);
+  color:var(--cream);font:400 16px/1.45 var(--f-ui);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,input,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--start);outline-offset:2px}
+
+/* a page that is a game: it fills the screen and never scrolls */
+body.game{position:fixed;inset:0;min-height:0;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column}
+.topbar{flex:none;display:flex;align-items:center;gap:8px;height:calc(48px + var(--sat));padding:var(--sat) calc(8px + var(--sar)) 0 calc(4px + var(--sal))}
+.tb-space{flex:1}
+.tb-back{display:flex;align-items:center;gap:2px;height:44px;padding:0 12px 0 6px;color:var(--gold);text-decoration:none;font-weight:700;font-size:16px}
+.topbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tb-btn{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--cream)}
+.tb-help{font-family:var(--f-display);font-weight:900;font-size:24px;color:var(--gold)}
+.tb-btn[aria-pressed=true] .off,.tb-btn[aria-pressed=false] .on{display:none}
+.tb-btn[aria-pressed=false]{color:var(--dim)}
+.tb-back:active,.tb-btn:active{opacity:.55}
+
+/* phones lying on their side: everything here is drawn for portrait */
+.turn{display:none}
+@media (orientation:landscape) and (max-height:480px) and (pointer:coarse){
+  .turn{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--floor);font-size:18px;text-align:center;padding:24px}
+}
+
+/* one page fades into the next (iOS 18.2 and later; older versions just switch) */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.18s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}

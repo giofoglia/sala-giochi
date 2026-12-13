@@ -1,0 +1,50 @@
+/* The library and the settings page. */
+body.shelf{padding:calc(14px + var(--sat)) calc(16px + var(--sar)) calc(20px + var(--sab)) calc(16px + var(--sal));display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.wrap{width:100%;max-width:520px;margin:0 auto;flex:1;display:flex;flex-direction:column}
+
+/* the sign over the door: the same black glass, gold frame and lettering as the machines' top boxes */
+.sign{position:relative;display:flex;align-items:center;justify-content:space-between;padding:12px 8px 14px 18px;border-radius:10px;border:2px solid var(--brass);
+  background:repeating-linear-gradient(90deg,var(--pin-a) 0 2px,var(--pin-b) 2px 5px);box-shadow:0 0 0 3px #050505,0 0 0 4px #2c2c2e,0 14px 30px #000a,inset 0 0 26px #000c}
+.sign h1{margin:0;font:900 38px/1.05 var(--f-display);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.5px;color:var(--gold);-webkit-text-stroke:1px #6a1a00;paint-order:stroke fill;text-shadow:0 2px 0 #2a0a00}
+.gear{flex:none;width:48px;height:48px;display:grid;place-items:center;color:var(--gold)}
+.gear svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gear:active{opacity:.55}
+
+.grid{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px 16px}
+.tile{display:block;text-decoration:none}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:22px;box-shadow:0 0 0 2px #050505,0 0 0 4px var(--brass),0 12px 22px #000b;transition:transform .12s}
+.tile:active img{transform:scale(.96)}
+.tile b{display:block;margin-top:12px;font:700 17px/1.2 var(--f-ui)}
+.tile small{display:block;margin-top:2px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+/* the places still free, with the light off */
+.bay{aspect-ratio:1;border-radius:22px;background:#0000002e;box-shadow:inset 0 3px 12px #000a,inset 0 0 0 1.5px #ffffff12}
+
+.note{margin:26px 0 0;padding:14px 16px;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #ffffff1c;font-size:15px}
+.note p{margin:0}
+.note button{margin:8px 0 -6px;padding:8px 0;border:0;background:none;color:var(--gold);font-weight:700}
+.status{margin:auto 0 0;padding-top:26px;text-align:center;font-size:13px;color:var(--dim)}
+
+/* ---------- settings ---------- */
+.head{display:flex;align-items:center;margin:-6px 0 4px -10px}
+.head a{display:flex;align-items:center;gap:2px;height:44px;padding-right:12px;color:var(--gold);font-weight:700;text-decoration:none}
+.head svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.page-title{margin:0 0 6px;font:900 34px/1.1 var(--f-display);color:var(--gold)}
+h2{margin:26px 0 8px;font:700 15px/1.3 var(--f-ui);color:var(--dim)}
+.rows{border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #ffffff1c;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:8px 16px;border:0;background:none;text-align:left;font-size:17px}
+.row + .row{border-top:1px solid #ffffff14}
+button.row:active{background:#ffffff12}
+button.row.danger{color:#ff8a7a}
+.hint{margin:8px 4px 0;font-size:14px;color:var(--dim)}
+.switch{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:54px;height:32px;margin:0;border-radius:16px;background:#3a403b;transition:background .15s}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0008;transition:transform .15s}
+.switch:checked{background:#249a48}
+.switch:checked::after{transform:translateX(22px)}
+dialog{width:min(340px,calc(100vw - 40px));padding:22px 20px 16px;border:2px solid var(--brass);border-radius:16px;background:#141615;color:var(--cream);box-shadow:0 24px 60px #000}
+dialog::backdrop{background:#000a}
+dialog p{margin:0 0 18px;white-space:pre-line}
+.btns{display:flex;gap:10px}
+.btns button{flex:1;min-height:48px;border-radius:10px;border:0;background:#333834;font-weight:700}
+.btns .yes{background:var(--gold);color:#2a1a00}
+.btns .yes.danger{background:#c4140c;color:#fff}
+.btns button:active{opacity:.7}

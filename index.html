@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06120b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sala Giochi">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>Sala Giochi</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/home.css">
+</head>
+<body class="shelf">
+<div class="wrap">
+  <header class="sign">
+    <h1>Sala Giochi</h1>
+    <a class="gear" href="settings.html" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></a>
+  </header>
+  <main><ul class="grid" id="grid"></ul></main>
+  <aside class="note" id="install" hidden>
+    <p><b>Per installarla sull’iPhone:</b> tocca Condividi, poi «Aggiungi alla schermata Home». Aprila una volta dall’icona con la rete accesa e da lì in poi funziona anche senza.</p>
+    <button type="button" id="installok">Ho capito</button>
+  </aside>
+  <p class="status" id="status" role="status"></p>
+</div>
+<div class="turn">Gira il telefono in verticale.</div>
+<script src="games.js"></script>
+<script src="shared/lib.js"></script>
+<script src="shared/home.js"></script>
+</body>
+</html>

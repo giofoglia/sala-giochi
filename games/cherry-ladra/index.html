@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06120b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sala Giochi">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>Cherry Ladra 2000</title>
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<div id="stage"><div id="sizer"><div id="machine">
+  <div id="top"><div id="glass">
+    <div id="gpanel"></div>
+    <canvas id="glassStars" width="592" height="278"></canvas>
+    <h1 id="title" class="disp"><span class="w">Cherry Ladra</span><span class="n">2000</span></h1>
+    <div id="ladder"></div>
+    <div id="gem">
+      <svg class="frame" viewBox="0 0 286 178" aria-hidden="true">
+        <defs><radialGradient id="gGem" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#26262c"/><stop offset="1" stop-color="#08080a"/></radialGradient></defs>
+        <polygon points="10,6 276,6 248,62 143,174 38,62" fill="url(#gGem)" stroke="#b07a10" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="18,11 268,11 243,60 143,164 43,60" fill="none" stroke="#ffffff14" stroke-width="2"/>
+      </svg>
+      <div class="rays"></div>
+      <div class="feat c-red idle" data-f="collect" style="left:26px;top:15px;transform:rotate(-12deg)">CHERRY<br>COLLECT</div>
+      <div class="feat c-green idle" data-f="shuffle4" style="right:26px;top:12px;transform:rotate(-12deg)">4x<br>SHUFFLE</div>
+      <div class="feat c-blue idle" data-f="shuffle2" style="left:64px;top:66px;transform:rotate(-40deg)">2x<br>SHUFFLE</div>
+      <div class="feat c-orange idle" data-f="ten" style="right:70px;top:72px;font-size:24px;transform:rotate(-34deg)">10x</div>
+      <div class="feat c-pink idle" data-f="fruit" style="left:50%;top:122px;transform:translateX(-50%)">FRUIT<br>STOP</div>
+      <div id="starstack"><div class="tri"></div></div>
+    </div>
+    <div id="gamb"></div>
+    <div id="star100"></div>
+  </div></div>
+
+  <div id="belly" class="chrome"><div id="panel">
+    <canvas id="belStars" width="592" height="324"></canvas>
+    <div id="lamp"><div class="fin l"></div><div class="fin r"></div><div class="bulb"></div></div>
+    <div id="led">
+      <div class="row1"><span id="ledBet"></span><span id="ledStatus"></span></div>
+      <div class="row2"><span id="marquee"></span></div>
+    </div>
+    <div id="winsign"><span>VINCITA</span></div>
+    <div id="payline"></div>
+    <div id="reels"></div>
+    <svg class="arrow l" viewBox="0 0 30 40" aria-hidden="true"><path d="M3 4 27 20 3 36Z"/></svg>
+    <svg class="arrow r" viewBox="0 0 30 40" aria-hidden="true"><path d="M27 4 3 20 27 36Z"/></svg>
+  </div></div>
+</div></div></div>
+
+<main id="controls" class="deck">
+  <div id="msg"><span id="m1" role="status"></span><span class="cred"><small>CREDITO</small><b id="m2"></b></span></div>
+  <div class="krow" id="betrow">
+    <div id="betbox"><button type="button" id="betminus" aria-label="Abbassa la puntata">&minus;</button><span><small>PUNTATA</small><b id="betv"></b></span><button type="button" id="betplus" aria-label="Alza la puntata">+</button></div>
+    <button type="button" class="key" id="maxbet">MAX</button>
+  </div>
+  <div class="krow" id="winrow" hidden>
+    <button type="button" class="key risk" id="splitb"><small>RISCHIO</small>METÀ</button>
+    <button type="button" class="key risk" id="gMyst"><small>RISCHIO</small>MISTERO</button>
+    <button type="button" class="key risk" id="g2x"><small>RISCHIO</small>2x</button>
+  </div>
+  <div class="krow main">
+    <button type="button" class="key" id="autob" aria-pressed="false">AUTO<i></i></button>
+    <button type="button" id="startb"><span id="startl">AVVIO</span></button>
+  </div>
+</main>
+
+<dialog id="info"><div id="infobody"></div><button type="button" id="iclose">Torna alla macchina</button></dialog>
+<div class="turn">Gira il telefono in verticale.</div>
+<script src="../../shared/lib.js"></script>
+<script src="engine.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

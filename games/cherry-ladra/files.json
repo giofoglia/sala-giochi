@@ -1,0 +1,6 @@
+[
+  "index.html", "style.css", "engine.js", "sound.js", "game.js", "icon.png",
+  "symbols.webp", "symbols-spin.webp",
+  "sounds/spin.m4a", "sounds/win.m4a", "sounds/cherry.m4a", "sounds/step.m4a", "sounds/puuuh.m4a", "sounds/collecting.m4a",
+  "sounds/hold-pending.m4a", "sounds/step-pending.m4a", "sounds/star-pending.m4a", "sounds/gamble-pending.m4a"
+]
