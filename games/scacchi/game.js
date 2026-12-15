@@ -70,7 +70,7 @@ const viewed = () => { if (at === game.moves.length) return pos; const p = new P
 const yours = () => game && !game.over && at === game.moves.length && pos.side === game.you;
 function refresh(){
   const p = viewed(), live = at === game.moves.length, last = at ? game.moves[at - 1] : '';
-  table.show(p, {you: game.you, legal: yours() ? pos.moves() : [], last, hint}); drawTrays(p);
+  table.show(p, {you: game.you, legal: yours() ? pos.moves() : [], last, hint, early: live && !game.over && pos.side !== game.you}); drawTrays(p);
   const t = $('turn'), o = game.over; t.className = o && live ? 'end' : '';
   t.textContent = !live ? (at ? `Mossa ${Math.ceil(at / 2)}: ${sans[at - 1]}` : 'Posizione iniziale') : o ? verdict(o) : pos.side === game.you ? (pos.check() ? 'Sei sotto scacco' : 'Tocca a te') : `Muove ${foe.name}`;
   $('back').disabled = !at; $('fwd').disabled = live;
@@ -83,7 +83,7 @@ function drawMoves(list, sans, at, go, first = 0){
   const now = list.querySelector('.now'); list.scrollLeft = now ? now.offsetLeft - list.offsetLeft - list.clientWidth / 2 + now.offsetWidth / 2 : 0;
 }
 const drawLog = () => {};                                             // the game screen shows no list of moves: the arrows browse them
-function look(i){ at = Math.max(0, Math.min(game.moves.length, i)); hint = ''; refresh(); drawLog(); }
+function look(i){ table.pre = ''; at = Math.max(0, Math.min(game.moves.length, i)); hint = ''; refresh(); drawLog(); }
 $('back').onclick = () => look(at - 1); $('fwd').onclick = () => look(at + 1);
 
 /* ---------- the pieces taken ---------- */
@@ -124,7 +124,14 @@ function request(msg, done, wait, again){
 }
 function think(){
   const g = game;
-  request({foe: foe.id}, u => { if (game === g && !g.over) play(pos.find(u), false); }, 450 + Math.random() * 500);
+  request({foe: foe.id}, u => { if (game === g && !g.over){ play(pos.find(u), false); early(g); } }, 450 + Math.random() * 500);
+}
+// the move chosen in advance, if it is still allowed now (a pawn reaching the end becomes a queen)
+function early(g){
+  const u = table.pre; if (!u) return; table.pre = ''; if (g.over || !yours()) return refresh();
+  const m = pos.moves().filter(x => Chess.uci(x).slice(0, 4) === u).sort((a, b) => Chess.promo(b) - Chess.promo(a))[0];
+  if (!m){ refresh(); Snd.play('wrong'); return; }
+  setTimeout(() => { if (game === g && yours() && !g.over){ play(m, true); Lib.vibrate(); } }, 160);
 }
 
 /* ---------- the buttons ---------- */
