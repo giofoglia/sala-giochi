@@ -4,7 +4,11 @@
      legal  the moves allowed now: an empty list locks the board
      last   the move to highlight, 'e2e4'; hint: one or two squares, 'e2' or 'e2e4'
      sign   {s: square, ok: true | false}: a tick or a cross on that square */
-const LETTER = ['', 'P', 'N', 'B', 'R', 'Q', 'K'], art = p => `pieces/${p > 8 ? 'b' : 'w'}${LETTER[p & 7]}.svg`;
+const LETTER = ['', 'P', 'N', 'B', 'R', 'Q', 'K'], art = p => `pieces/${Look.set}/${p > 8 ? 'b' : 'w'}${LETTER[p & 7]}.svg`;
+/* how the board looks, chosen in Aspetto: the wood and the pieces */
+const Look = {set: 'cburnett', board: 'legno'};
+try { Object.assign(Look, JSON.parse(localStorage.getItem('sala-giochi.scacchi.look')) || {}); } catch (e) {}
+document.documentElement.dataset.board = Look.board;
 class Board {
   constructor(el, move){
     el.innerHTML = '<div class="marks"></div><div class="men"></div><div class="signs"></div><div class="promo" hidden></div>';

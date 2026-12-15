@@ -15,6 +15,17 @@ function save(){
 
 /* ---------- the wall ---------- */
 const ROSETTE = '<svg class="rosette" viewBox="0 0 42 54" aria-label="Coccarda vinta"><path d="M13 26 7 52l9-5 4 6 3-25ZM29 26l6 26-9-5-4 6-3-25Z" fill="#b92c1e" stroke="#3d0a06" stroke-width="1.500"/><circle cx="21" cy="19" r="17.500" fill="#d8392a" stroke="#3d0a06" stroke-width="1.500" stroke-dasharray="4 1.200"/><circle cx="21" cy="19" r="12" fill="#ffd24a" stroke="#3d0a06" stroke-width="1.200"/><path d="m21 11.500 2.300 4.900 5.300.7-3.900 3.700 1 5.300-4.700-2.600-4.700 2.600 1-5.300-3.900-3.700 5.300-.7Z" fill="#3d0a06"/></svg>';
+/* ---------- Aspetto: three boards and three sets of pieces ---------- */
+const BOARDS = [['legno', 'Legno'], ['verde', 'Verde'], ['grigio', 'Ardesia']], SETS = [['cburnett', 'Classico'], ['staunty', 'Moderno'], ['merida', 'Torneo']];
+const sample = new Board($('sample'), () => {}), samplePos = new Pos('r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4');
+function drawLook(){
+  document.documentElement.dataset.board = Look.board; store.set('look', Look);
+  $('boards').replaceChildren(...BOARDS.map(([id, name]) => option(name, `<span class="swatch" data-board="${id}"></span>`, Look.board === id, () => { Look.board = id; drawLook(); })));
+  $('sets').replaceChildren(...SETS.map(([id, name]) => option(name, ['wK', 'wN', 'bQ'].map(p => `<img src="pieces/${id}/${p}.svg" alt="">`).join(''), Look.set === id, () => { Look.set = id; sample.clear(); drawLook(); })));
+  sample.show(samplePos, {last: 'f1c4'});
+}
+function option(name, inside, on, pick){ const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', on); b.innerHTML = `<span class="pic">${inside}</span>${name}`; b.onclick = () => { Snd.init(); Lib.vibrate(); pick(); }; return b; }
+
 const tally = s => !(s.w + s.d + s.l) ? 'Mai sfidato' : `${s.w} ${s.w === 1 ? 'vinta' : 'vinte'}, ${s.l} ${s.l === 1 ? 'persa' : 'perse'}` + (s.d ? `, ${s.d} ${s.d === 1 ? 'pari' : 'pari'}` : '');
 const alive = g => g && !g.over && g.moves.length > (g.you ? 1 : 0);
 function drawHall(){
@@ -61,10 +72,9 @@ function refresh(){
   const p = viewed(), live = at === game.moves.length, last = at ? game.moves[at - 1] : '';
   table.show(p, {you: game.you, legal: yours() ? pos.moves() : [], last, hint}); drawTrays(p);
   const t = $('turn'), o = game.over; t.className = o && live ? 'end' : '';
-  t.textContent = !live ? `Mossa ${Math.ceil(at / 2) || 'iniziale'}` : o ? verdict(o) : pos.side === game.you ? (pos.check() ? 'Sei sotto scacco' : 'Tocca a te') : `Muove ${foe.name}`;
+  t.textContent = !live ? (at ? `Mossa ${Math.ceil(at / 2)}: ${sans[at - 1]}` : 'Posizione iniziale') : o ? verdict(o) : pos.side === game.you ? (pos.check() ? 'Sei sotto scacco' : 'Tocca a te') : `Muove ${foe.name}`;
   $('back').disabled = !at; $('fwd').disabled = live;
-  for (const b of ['aUndo', 'aHint', 'aQuit']) $(b).hidden = !!o;
-  $('aAgain').hidden = !o; $('aUndo').disabled = game.moves.length < (game.you ? 2 : 1); $('aHint').disabled = !yours();
+  $('aQuit').hidden = !!o; $('aAgain').hidden = !o;
 }
 const verdict = o => o.win === null ? {stallo: 'Patta per stallo', materiale: 'Patta: pochi pezzi per il matto', ripetizione: 'Patta per ripetizione', '50 mosse': 'Patta: 50 mosse senza prese'}[o.why] : o.win === game.you ? 'Scacco matto: hai vinto!' : o.why === 'resa' ? 'Hai abbandonato' : 'Scacco matto: hai perso';
 // a line of moves; `first` is 8 when black moved first
@@ -72,7 +82,7 @@ function drawMoves(list, sans, at, go, first = 0){
   list.replaceChildren(...sans.map((s, i) => { const li = document.createElement('li'), k = i + (first ? 1 : 0); li.textContent = s; if (k % 2 === 0) li.dataset.n = k / 2 + 1; else if (!i) li.dataset.n = '1..'; li.className = i === at - 1 ? 'now' : ''; li.onclick = () => go(i + 1); return li; }));
   const now = list.querySelector('.now'); list.scrollLeft = now ? now.offsetLeft - list.offsetLeft - list.clientWidth / 2 + now.offsetWidth / 2 : 0;
 }
-const drawLog = () => drawMoves($('list'), sans, at, look);
+const drawLog = () => {};                                             // the game screen shows no list of moves: the arrows browse them
 function look(i){ at = Math.max(0, Math.min(game.moves.length, i)); hint = ''; refresh(); drawLog(); }
 $('back').onclick = () => look(at - 1); $('fwd').onclick = () => look(at + 1);
 
@@ -81,7 +91,7 @@ function drawTrays(p){
   const n = {}; for (const x of p.b) if (x) n[x] = (n[x] || 0) + 1;
   const full = [0, 8, 2, 2, 2, 1], lost = side => [1, 2, 3, 4, 5].flatMap(k => Array(Math.max(0, full[k] - (n[k + side] || 0))).fill(k + side));
   const sum = side => [1, 2, 3, 4, 5].reduce((a, k) => a + (n[k + side] || 0) * WORTH[k], 0), lead = sum(game.you) - sum(game.you ^ 8);
-  const show = (el, side, plus) => { let was = 0; el.innerHTML = lost(side).map(x => { const c = x !== was ? ' class="gap"' : ''; was = x; return `<img${c} src="${art(x)}" alt="">`; }).join('') + (plus > 0 ? `<i>+${plus}</i>` : ''); };
+  const show = (el, side, plus) => { const l = lost(side); el.className = 'tray ' + (side ? 'on-light' : 'on-dark'); el.innerHTML = [...new Set(l)].map(x => { const k = l.filter(y => y === x).length; return `<span><img src="${art(x)}" alt="">${k > 1 ? `<sub>${k}</sub>` : ''}</span>`; }).join('') + (plus > 0 ? `<i>+${plus}</i>` : ''); };
   show($('myTray'), game.you ^ 8, lead); show($('foeTray'), game.you, -lead);
 }
 
@@ -119,18 +129,6 @@ function think(){
 
 /* ---------- the buttons ---------- */
 const press = fn => () => { Snd.init(); Lib.vibrate(); fn(); };
-$('aHall').onclick = press(showHall);
-$('aUndo').onclick = press(() => {
-  if (game.over || game.moves.length < (game.you ? 2 : 1)) return;
-  const n = pos.side === game.you ? 2 : 1; quitThinking(); if (game.moves.length < n) return;
-  game.moves.splice(-n); sans.splice(-n); pos = new Pos(); for (const u of game.moves) pos.make(pos.find(u));
-  at = game.moves.length; hint = ''; game.aided = true; save(); refresh(); drawLog(); Snd.play('move');
-  if (pos.side !== game.you) think();
-});
-$('aHint').onclick = press(() => {
-  if (!yours()) return; const g = game, n = game.moves.length; game.aided = true; save(); $('aHint').disabled = true; $('turn').textContent = 'Cerco…';
-  request({hint: true}, u => { if (game === g && g.moves.length === n && !g.over){ at = n; hint = u; refresh(); drawLog(); } }, 250);
-});
 $('aQuit').onclick = press(() => {
   if (game.moves.length < 4){ delete games[foe.id]; save(); showHall(); return; }
   $('askText').textContent = `Vuoi dare partita vinta a ${foe.name}?`; $('ask').showModal();
@@ -142,4 +140,9 @@ $('helpOk').onclick = () => $('help').close();
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d){ const r = d.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) d.close(); } });
 
 Lib.topBar({help: () => $('help').showModal()});
+// inside a game or a puzzle the arrow at the top goes back to the list, not out of chess
+{ const back = document.querySelector('.tb-back'), label = back.querySelector('span'), out = back.onclick;
+  back.onclick = e => { if (!$('hall').hidden) return out(e); e.preventDefault(); Lib.vibrate(); if (!$('quiz').hidden) Quiz.leave(); else showHall(); };
+  new MutationObserver(() => label.textContent = $('hall').hidden ? 'Scacchi' : 'Giochi').observe($('hall'), {attributes: true, attributeFilter: ['hidden']}); }
+$('tLook').onclick = () => { Snd.init(); Lib.vibrate(); Quiz.tab('look'); };
 save(); drawHall(); Lib.offline();

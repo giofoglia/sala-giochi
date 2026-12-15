@@ -52,11 +52,12 @@ const Quiz = (() => {
       b.onclick = press(() => start('theme', t)); li.append(b); return li;
     }));
   }
-  function tab(quiz){
-    store.set('tab', quiz ? 'quiz' : 'foes'); $('tQuiz').setAttribute('aria-selected', quiz); $('tFoes').setAttribute('aria-selected', !quiz);
-    $('quizPane').hidden = !quiz; $('foesPane').hidden = quiz; $('hall').scrollTop = 0; if (quiz) drawList(); else badge();
+  function tab(t){
+    if (t === true) t = 'quiz'; if (!['foes', 'quiz', 'look'].includes(t)) t = 'foes'; store.set('tab', t);
+    for (const [k, b, pane] of [['foes', 'tFoes', 'foesPane'], ['quiz', 'tQuiz', 'quizPane'], ['look', 'tLook', 'lookPane']]){ $(b).setAttribute('aria-selected', t === k); $(pane).hidden = t !== k; }
+    $('hall').scrollTop = 0; if (t === 'quiz') drawList(); else badge(); if (t === 'look') drawLook(); if (t === 'foes') drawHall();
   }
-  $('tQuiz').onclick = press(() => tab(true)); $('tFoes').onclick = press(() => tab(false));
+  $('tQuiz').onclick = press(() => tab('quiz')); $('tFoes').onclick = press(() => tab('foes'));
   $('train').onclick = press(() => start('train')); $('again').onclick = press(() => start('again'));
 
   /* ---------- choosing the next one ---------- */
@@ -150,9 +151,9 @@ const Quiz = (() => {
     const step = () => { const m = c.pos.find(c.p.moves[c.i]); make(m); board.show(c.pos, {you: c.you, last: last()}); if (c.i >= c.p.moves.length){ c.busy = false; finish(); } else { buttons(); later(step, 900); } }; step();
   });
   $('qNext').onclick = press(() => { const p = choose(); p ? open(p) : leave(); });
-  function leave(){ clearTimeout(timer); cur = null; $('quiz').hidden = true; $('hall').hidden = false; tab(true); }
+  function leave(){ clearTimeout(timer); cur = null; $('quiz').hidden = true; $('hall').hidden = false; tab('quiz'); }
   $('qLeave').onclick = press(leave);
 
-  tab(store.get('tab', 'foes') === 'quiz');
-  return {my, due, load, start, leave, today, keep, drawList, board, get cur(){ return cur; }, get all(){ return all; }, get open(){ return !$('quizPane').hidden; }};
+  tab(store.get('tab', 'foes'));
+  return {my, due, load, start, leave, tab, today, keep, drawList, board, get cur(){ return cur; }, get all(){ return all; }, get open(){ return !$('quizPane').hidden; }};
 })();
