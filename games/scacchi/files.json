@@ -54,5 +54,11 @@
  "puzzles.txt",
  "sound.js",
  "style.css",
- "worker.js"
+ "worker.js",
+ "faces/pino.webp",
+ "faces/tobia.webp",
+ "faces/orsola.webp",
+ "faces/corrado.webp",
+ "faces/ottavio.webp",
+ "faces/aurelia.webp"
 ]
